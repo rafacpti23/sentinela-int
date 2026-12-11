@@ -1,0 +1,11 @@
+{$DOMAIN} {
+	reverse_proxy sentinela:8080
+
+	# Opcional, recomendado: só os seus IPs abrem o painel; os agentes
+	# continuam podendo enviar dados de qualquer lugar.
+	# @fora {
+	# 	not path /api/agent/*
+	# 	not remote_ip 203.0.113.10 198.51.100.0/24
+	# }
+	# respond @fora 403
+}

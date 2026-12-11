@@ -1,0 +1,7 @@
+.env
+data/
+bin/
+internal/web/static/vendor/*.js
+internal/web/static/vendor/*.css
+
+

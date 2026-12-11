@@ -1,0 +1,1 @@
+arquivos de terceiros (xterm.js) entram aqui no build

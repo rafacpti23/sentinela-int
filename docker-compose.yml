@@ -1,0 +1,32 @@
+services:
+  sentinela:
+    build: .
+    restart: unless-stopped
+    environment:
+      SENTINELA_PUBLIC_URL: https://${DOMAIN}
+      SENTINELA_MASTER_KEY: ${SENTINELA_MASTER_KEY}
+      SENTINELA_TRUST_PROXY: "1" # está atrás do Caddy
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
+      TELEGRAM_CHAT_ID: ${TELEGRAM_CHAT_ID:-}
+      TZ: America/Sao_Paulo
+    volumes:
+      - sentinela-data:/data
+
+  # HTTPS automático (Let's Encrypt). O domínio precisa apontar para esta máquina.
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      DOMAIN: ${DOMAIN}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+
+volumes:
+  sentinela-data:
+  caddy-data:
+  caddy-config:
