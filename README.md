@@ -6,6 +6,8 @@ acompanhar quem entrou e quando, e ver a situação de segurança de cada máqui
 Escrito em Go (painel e agente). O painel é um binário único com a interface embutida;
 o agente é um binário estático sem dependências.
 
+![Mapa da infraestrutura no painel](docs/mapa.png)
+
 ## Como funciona
 
 ```
