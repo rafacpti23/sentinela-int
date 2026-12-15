@@ -27,6 +27,10 @@ exec "$@"
 func runSh(t *testing.T, script string, data []byte) (string, string) {
 	t.Helper()
 	bin, d := t.TempDir(), t.TempDir()
+	// Como root, a pasta temporária pode nascer gravável pelo grupo (setgid
+	// do pai) e o script recusa pasta de root assim; fixa 0700 no teste.
+	os.Chmod(bin, 0o700)
+	os.Chmod(d, 0o700)
 	os.WriteFile(filepath.Join(bin, "docker"), []byte(fakeDocker), 0o755)
 	os.WriteFile(filepath.Join(bin, "setpriv"), []byte(fakeSetpriv), 0o755)
 	os.WriteFile(filepath.Join(d, "run.sh"), []byte(script), 0o600)
@@ -51,6 +55,7 @@ func TestEnvScriptsRun(t *testing.T) {
 	}
 
 	wd := t.TempDir()
+	os.Chmod(wd, 0o700)
 	f := filepath.Join(wd, ".env")
 	files := []string{wd + "/compose.yml"}
 	// link plantado num nome antigo de temporário: não pode ser seguido
