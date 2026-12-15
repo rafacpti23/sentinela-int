@@ -12,8 +12,6 @@ dependencies.
 
 ![Infrastructure map in the dashboard](docs/mapa.png)
 
-![Containers on a server in the map](docs/containers.png)
-
 ## How it works
 
 ``` text
@@ -178,8 +176,6 @@ dashboard access, and connections. Buttons:
 -   **Details**: security, firewall and ports, services, containers
     (with live logs), access history, blocked attempts, and the
     **Connection and credentials** tab described below.
-
-![Server htop opened from the dashboard](docs/htop.png)
 
 **Connection and credentials** (under Details) --- connection test,
 credentials, and:
