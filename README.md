@@ -11,8 +11,6 @@ interface embutida; o agente é um binário estático sem dependências.
 
 ![Mapa da infraestrutura no painel](docs/mapa.png)
 
-![Containers de um servidor no mapa](docs/containers.png)
-
 ## Como funciona
 
      navegador ──HTTPS──> Caddy ──> painel (Go) ──SSH──> servidores
@@ -173,8 +171,6 @@ SSH, último acesso pelo painel e as conexões. Botões:
 -   **Detalhes**: segurança, firewall e portas, serviços, containers
     (com logs ao vivo), histórico de acessos, tentativas bloqueadas e a
     aba **Conexão e credenciais** (abaixo).
-
-![htop de um servidor aberto pelo painel](docs/htop.png)
 
 **Conexão e credenciais** (em Detalhes) --- teste de conexão,
 credenciais e:
