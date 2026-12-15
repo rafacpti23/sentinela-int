@@ -10,6 +10,7 @@ ADD https://cdn.jsdelivr.net/npm/@xterm/xterm@5.5.0/lib/xterm.js   internal/web/
 ADD https://cdn.jsdelivr.net/npm/@xterm/xterm@5.5.0/css/xterm.css  internal/web/static/vendor/xterm.css
 ADD https://cdn.jsdelivr.net/npm/@xterm/addon-fit@0.10.0/lib/addon-fit.js internal/web/static/vendor/addon-fit.js
 ADD https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js internal/web/static/vendor/qrcode.js
+RUN sha256sum -c vendor.sha256
 
 RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/sentinela ./cmd/server \
  && CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -ldflags="-s -w" -o /out/agents/sentinela-agent-linux-amd64 ./cmd/agent \
